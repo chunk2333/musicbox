@@ -234,7 +234,7 @@ tar czf musicbox-backup-$(date +%F).tar.gz -C /srv/musicbox data
 └── scripts/           # fixture 生成等脚本
 ```
 
-更多运维细节（日志、故障处理、安全边界表）见 [deploy/README.md](deploy/README.md)；完整产品设计见 [docs/superpowers/specs/](docs/superpowers/specs/)。
+更多运维细节（日志、故障处理、安全边界表）见 [deploy/README.md](deploy/README.md)；**新会话/新成员交接**见 [docs/HANDOFF.md](docs/HANDOFF.md)；完整产品设计见 [docs/superpowers/specs/](docs/superpowers/specs/)。
 
 ---
 
