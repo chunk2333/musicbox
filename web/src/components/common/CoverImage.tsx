@@ -23,7 +23,7 @@ export function CoverImage({ src, alt, className, iconSize = 28 }: CoverImagePro
 
   if (!src || failed) {
     return (
-      <div className={`cover-placeholder ${className ?? ''}`} aria-label={alt} role="img">
+      <div className={`cover-placeholder cover-fill ${className ?? ''}`} aria-label={alt} role="img">
         <Music size={iconSize} />
       </div>
     );
@@ -34,7 +34,7 @@ export function CoverImage({ src, alt, className, iconSize = 28 }: CoverImagePro
       alt={alt}
       loading="lazy"
       onError={() => setFailed(true)}
-      className={className}
+      className={`cover-fill ${className ?? ''}`}
       draggable={false}
     />
   );

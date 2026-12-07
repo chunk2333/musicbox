@@ -617,6 +617,16 @@ table.data-table {
   background: var(--error);
 }
 
+/* CoverImage 默认填充：固定尺寸容器内图片/占位铺满并居中裁切，
+   避免原始尺寸溢出导致"左上角放大"裁切。
+   注意置于 .cover-placeholder 之前：占位符的 display:flex 居中需后写生效 */
+.cover-fill {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 /* 封面占位 */
 .cover-placeholder {
   display: flex;
