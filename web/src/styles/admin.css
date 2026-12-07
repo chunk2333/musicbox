@@ -1,0 +1,411 @@
+/* ==========================================================================
+   管理后台样式
+   ========================================================================== */
+
+.admin-shell {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.admin-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.admin-sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.admin-main {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 24px 28px 48px;
+}
+
+.admin-header {
+  height: 56px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elevated);
+  gap: 12px;
+}
+.admin-header .admin-title {
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 仪表盘统计卡片 */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: default;
+}
+.stat-card.clickable {
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.stat-card.clickable:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+}
+.stat-card .stat-label {
+  font-size: 12.5px;
+  color: var(--text-sub);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.stat-card .stat-value {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.stat-card .stat-sub {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.stat-card.warn {
+  border-color: var(--warning);
+}
+.stat-card.warn .stat-value {
+  color: var(--warning);
+}
+.stat-card.error {
+  border-color: var(--error);
+}
+.stat-card.error .stat-value {
+  color: var(--error);
+}
+
+/* 磁盘条 */
+.disk-bar {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--bg-highlight);
+  overflow: hidden;
+  margin-top: 6px;
+}
+.disk-bar .fill {
+  height: 100%;
+  border-radius: 5px;
+  background: var(--accent);
+}
+.disk-bar .fill.warn {
+  background: var(--warning);
+}
+.disk-bar .fill.critical {
+  background: var(--error);
+}
+
+.alert-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--radius-lg);
+  margin-bottom: 18px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.alert-banner.warn {
+  background: var(--warning-soft);
+  color: var(--warning);
+  border: 1px solid var(--warning);
+}
+.alert-banner.error {
+  background: var(--error-soft);
+  color: var(--error);
+  border: 1px solid var(--error);
+}
+.alert-banner.info {
+  background: var(--info-soft);
+  border: 1px solid transparent;
+}
+
+/* 上传拖放区 */
+.dropzone {
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius-xl);
+  padding: 44px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  background: var(--bg-card);
+}
+.dropzone:hover,
+.dropzone.dragover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.dropzone .dz-icon {
+  color: var(--text-dim);
+  margin-bottom: 10px;
+}
+.dropzone h3 {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+.dropzone p {
+  color: var(--text-sub);
+  font-size: 13px;
+  margin: 0;
+}
+
+/* 上传队列项 */
+.upload-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  margin-bottom: 8px;
+}
+.upload-item .u-icon {
+  flex-shrink: 0;
+  color: var(--text-sub);
+}
+.upload-item .u-main {
+  flex: 1;
+  min-width: 0;
+}
+.upload-item .u-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.upload-item .u-meta {
+  font-size: 12px;
+  color: var(--text-sub);
+  margin-top: 2px;
+}
+.upload-item .u-meta.error {
+  color: var(--error);
+}
+.upload-item .u-progress {
+  margin-top: 6px;
+}
+.upload-item .u-status {
+  flex-shrink: 0;
+}
+
+/* 扫描预览 */
+.scan-summary {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.scan-summary .sum-chip {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+}
+.scan-summary .sum-chip.new {
+  border-color: var(--success);
+  color: var(--success);
+}
+.scan-summary .sum-chip.dup {
+  border-color: var(--info-soft);
+  color: #8b93ff;
+}
+.scan-summary .sum-chip.unsup {
+  border-color: var(--warning);
+  color: var(--warning);
+}
+.scan-summary .sum-chip.err {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.dir-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 12px;
+  border-radius: 999px;
+  background: var(--bg-highlight);
+  font-size: 13px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* 建议卡片 */
+.suggestion-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.suggestion-row .s-track {
+  min-width: 160px;
+  flex: 1;
+}
+.suggestion-row .s-field {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.suggestion-row .s-value {
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.suggestion-row .s-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* 登录页 */
+.login-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  padding: 20px;
+}
+.login-card {
+  width: min(400px, 100%);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 36px 32px;
+  box-shadow: var(--shadow);
+}
+.login-card .login-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 22px;
+  font-weight: 800;
+}
+.login-card .login-sub {
+  text-align: center;
+  color: var(--text-sub);
+  font-size: 13.5px;
+  margin-bottom: 26px;
+}
+.login-error {
+  background: var(--error-soft);
+  color: var(--error);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+/* 设置页分区 */
+.settings-section {
+  margin-bottom: 28px;
+}
+.settings-section h3 {
+  font-size: 15px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.setting-row:last-child {
+  border-bottom: none;
+}
+.setting-row .setting-info {
+  min-width: 0;
+}
+.setting-row .setting-name {
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.setting-row .setting-desc {
+  font-size: 12.5px;
+  color: var(--text-sub);
+  margin-top: 2px;
+}
+.setting-row .setting-control {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.setting-row .setting-control .input {
+  width: 110px;
+}
+
+/* 管理后台移动端 */
+@media (max-width: 860px) {
+  .admin-sidebar {
+    display: none;
+  }
+  .admin-main {
+    padding: 16px 14px 40px;
+  }
+  .admin-mobile-tabs {
+    display: flex;
+    overflow-x: auto;
+    gap: 4px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+    scrollbar-width: none;
+  }
+  .admin-mobile-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .stat-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+}
+
+@media (min-width: 861px) {
+  .admin-mobile-tabs {
+    display: none;
+  }
+}

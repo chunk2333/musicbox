@@ -1,0 +1,28 @@
+# dependencies & build outputs
+node_modules/
+dist/
+*.tsbuildinfo
+
+# local tooling (downloaded node, dev home, e2e artifacts)
+.tools/
+.dev/
+.e2e-shots/
+playwright-report/
+test-results/
+
+# OS / editor
+.DS_Store
+*.log
+
+# runtime data (never commit)
+data/
+*.db
+*.db-wal
+*.db-shm
+# e2e artifacts & local caches
+.e2e-shots/
+.pw-browsers/
+.npm-cache/
+.e2e/node_modules/
+.deploy/
+.tmp/
