@@ -736,6 +736,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  pointer-events: none; /* 装饰性计数：不拦截按钮点击 */
 }
 .queue-btn-wrap {
   position: relative;

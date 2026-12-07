@@ -203,11 +203,6 @@ export function UploadPage() {
                   清除已完成
                 </button>
               ) : null}
-              {doneCount > 0 ? (
-                <button className="btn btn-sm btn-ghost" onClick={loadJobs}>
-                  刷新历史
-                </button>
-              ) : null}
             </div>
           </div>
 
@@ -269,7 +264,12 @@ export function UploadPage() {
 
       {/* 历史 */}
       <section className="mt-3">
-        <h3 style={{ fontSize: 15, marginBottom: 10 }}>最近上传任务</h3>
+        <div className="row-between mb-1">
+          <h3 style={{ fontSize: 15, margin: 0 }}>最近上传任务</h3>
+          <button className="btn btn-sm btn-ghost" onClick={loadJobs}>
+            刷新历史
+          </button>
+        </div>
         {jobs.length === 0 ? (
           <p className="text-dim" style={{ fontSize: 13 }}>暂无上传记录。</p>
         ) : (
