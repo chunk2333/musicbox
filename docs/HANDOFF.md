@@ -37,7 +37,7 @@ web/src/
   pages/   Home Albums AlbumDetail Artists ArtistDetail Tracks Search Playlists PlaylistDetail
   admin/   AdminApp Dashboard Upload Scan Library LibraryAlbumsArtists SuggestionsPanel PlaylistsAdmin Settings
   styles/  global.css layout.css admin.css
-.e2e/      e2e-local.mjs(15 步全按钮) e2e-pass2.mjs(深度控件) deploy-smoke.mjs(部署冒烟, 自动清理)
+.e2e/      e2e-local.mjs(15 步全按钮) e2e-pass2.mjs(深度控件) mobile-controls.mjs(移动端/桌面控件回归) deploy-smoke.mjs(部署冒烟, 自动清理)
 deploy/    README.md（systemd/备份/故障）   scripts/ docs/
 ```
 
@@ -81,6 +81,7 @@ cd web && npx tsc --noEmit && cd ../server && npx tsc --noEmit
 cd .e2e && node e2e-local.mjs http://127.0.0.1:8330    # 前台+后台全按钮 15 步
 cd .e2e && node e2e-pass2.mjs  http://127.0.0.1:8330    # 封面 filechooser/导出导入/滑块/队列/改密码…
 cd .e2e && node deploy-smoke.mjs http://<host>:8330     # 部署冒烟（自动清理）
+cd .e2e && PLAYWRIGHT_BROWSERS_PATH=../.pw-browsers node mobile-controls.mjs [baseUrl]  # 390px 视口控件溢出/成组检查
 ```
 
 E2E 约定：截图落 `.e2e-shots/`（gitignore）；监控 console.error / pageerror / HTTP≥500 / 死按钮；问题清单写 `problems.txt`。
