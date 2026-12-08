@@ -631,6 +631,22 @@
   transform: none;
 }
 
+/* 核心走带控件（上一首/播放/下一首）：胶囊容器组成视觉整体 */
+.transport-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--control-group-bg);
+}
+.transport-group .icon-btn {
+  color: var(--text);
+}
+.fp-row {
+  gap: 16px;
+}
+
 .pb-progress {
   display: flex;
   align-items: center;
@@ -1125,6 +1141,19 @@
   .fp-art {
     width: min(220px, 30vh);
     height: min(220px, 30vh);
+  }
+  .full-player .fp-content {
+    padding: 12px 16px 20px;
+  }
+  /* 全屏播放页：控件允许换行居中；音量交给系统音量键，隐藏滑条防止溢出屏幕 */
+  .fp-controls .fp-row {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 8px;
+    column-gap: 12px;
+  }
+  .fp-controls .volume-control {
+    display: none;
   }
 
   .queue-drawer {

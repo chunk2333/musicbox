@@ -201,7 +201,7 @@ export function FullPlayerPage() {
             <span className="pb-time">{formatTime(duration)}</span>
           </div>
 
-          <div className="pb-controls" style={{ gap: 18 }}>
+          <div className="pb-controls fp-row">
             <button
               className={`icon-btn lg ${shuffle ? 'active' : ''}`}
               onClick={toggleShuffle}
@@ -211,25 +211,30 @@ export function FullPlayerPage() {
             >
               <Shuffle size={19} />
             </button>
-            <button className="icon-btn lg" onClick={() => prev()} title="上一首" aria-label="上一首">
-              <SkipBack size={24} fill="currentColor" />
-            </button>
-            <button
-              className="pb-play-btn"
-              style={{ width: 52, height: 52 }}
-              onClick={() => toggle()}
-              title={playing ? '暂停' : '播放'}
-              aria-label={playing ? '暂停' : '播放'}
-            >
-              {playing ? (
-                <Pause size={24} fill="currentColor" />
-              ) : (
-                <Play size={24} fill="currentColor" style={{ marginLeft: 3 }} />
-              )}
-            </button>
-            <button className="icon-btn lg" onClick={() => next(false)} title="下一首" aria-label="下一首">
-              <SkipForward size={24} fill="currentColor" />
-            </button>
+
+            {/* 核心走带控件：上一首/播放/下一首 组成一个整体 */}
+            <div className="transport-group" role="group" aria-label="播放控制">
+              <button className="icon-btn lg" onClick={() => prev()} title="上一首" aria-label="上一首">
+                <SkipBack size={24} fill="currentColor" />
+              </button>
+              <button
+                className="pb-play-btn"
+                style={{ width: 52, height: 52 }}
+                onClick={() => toggle()}
+                title={playing ? '暂停' : '播放'}
+                aria-label={playing ? '暂停' : '播放'}
+              >
+                {playing ? (
+                  <Pause size={24} fill="currentColor" />
+                ) : (
+                  <Play size={24} fill="currentColor" style={{ marginLeft: 3 }} />
+                )}
+              </button>
+              <button className="icon-btn lg" onClick={() => next(false)} title="下一首" aria-label="下一首">
+                <SkipForward size={24} fill="currentColor" />
+              </button>
+            </div>
+
             <button
               className={`icon-btn lg ${repeat !== 'off' ? 'active' : ''}`}
               onClick={cycleRepeat}
