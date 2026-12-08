@@ -885,6 +885,51 @@
   flex-direction: column;
   overflow: hidden;
   background: var(--bg);
+  /* 进入：上浮 + 淡入；封面稍后浮现，形成层次 */
+  animation: fp-enter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.full-player.leaving {
+  /* 退出：原路沉下 + 淡出 */
+  animation: fp-leave 0.24s cubic-bezier(0.4, 0, 0.7, 0.2) both;
+}
+@keyframes fp-enter {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fp-leave {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+  }
+}
+.full-player .fp-art {
+  animation: fp-art-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+@keyframes fp-art-in {
+  from {
+    transform: scale(0.9);
+    opacity: 0.35;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .full-player,
+  .full-player .fp-art {
+    animation: none;
+  }
 }
 .full-player .fp-bg {
   position: absolute;

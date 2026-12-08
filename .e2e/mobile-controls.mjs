@@ -47,6 +47,7 @@ await page.waitForTimeout(900);
 console.log('→ 打开全屏播放页');
 await page.locator('[aria-label="展开播放页"]').first().click();
 await page.waitForSelector('.transport-group', { timeout: 8000 });
+await page.screenshot({ path: path.join(SHOTS, 'entering-mid.png') });
 await page.waitForTimeout(600);
 await page.screenshot({ path: path.join(SHOTS, 'fullplayer.png') });
 
@@ -73,6 +74,9 @@ if (metrics.row && (metrics.row.left < 0 || metrics.row.right > metrics.vw))
   problems.push(`控件行超出视口: ${JSON.stringify(metrics.row)}`);
 if (metrics.volumeVisible) problems.push('移动端音量滑条仍可见（应隐藏）');
 
+const anim = await page.evaluate(() => getComputedStyle(document.querySelector('.full-player')).animationName);
+if (!anim.includes('fp-enter')) problems.push(`进入过渡动画缺失: ${anim}`);
+
 console.log('→ 组内按钮可用性：暂停→播放、下一首');
 const pauseBtn = page.locator('.transport-group [aria-label="暂停"]');
 await pauseBtn.click();
@@ -86,6 +90,14 @@ await page.locator('.transport-group [aria-label="下一首"]').click();
 await page.waitForTimeout(500);
 await page.screenshot({ path: path.join(SHOTS, 'after-next.png') });
 void idxBefore;
+
+console.log('→ 收起过渡：leaving 类 + 延迟离开路由');
+await page.locator('[aria-label="收起播放页"]').click();
+await page.waitForTimeout(60);
+const leaving = await page.evaluate(() => !!document.querySelector('.full-player.leaving'));
+if (!leaving) problems.push('收起时未加 leaving 类（退出动画缺失）');
+await page.waitForTimeout(500);
+if (page.url().endsWith('/player')) problems.push('收起动画后仍停留在 /player');
 
 // 桌面宽度对照截图
 console.log('→ 桌面视口对照');

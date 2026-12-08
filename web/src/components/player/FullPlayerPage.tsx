@@ -89,13 +89,28 @@ export function FullPlayerPage() {
   const progress = duration > 0 ? currentTime / duration : 0;
   const VolumeIcon = muted || volume === 0 ? VolumeX : Volume2;
 
+  // 退出过渡：先播放收起动画，再真正离开路由
+  const [leaving, setLeaving] = useState(false);
+  const leavingTimer = useRef<number | null>(null);
+  useEffect(
+    () => () => {
+      if (leavingTimer.current !== null) window.clearTimeout(leavingTimer.current);
+    },
+    [],
+  );
+  const close = () => {
+    if (leaving) return;
+    setLeaving(true);
+    leavingTimer.current = window.setTimeout(() => navigate(-1), 240);
+  };
+
   if (!current) {
     return (
-      <div className="full-player">
+      <div className={`full-player${leaving ? ' leaving' : ''}`}>
         <div className="fp-content">
           <div className="fp-topbar">
             <span className="fp-label">正在播放</span>
-            <button className="icon-btn" onClick={() => navigate(-1)} aria-label="关闭播放页" title="关闭">
+            <button className="icon-btn" onClick={close} aria-label="关闭播放页" title="关闭">
               <ChevronDown size={22} />
             </button>
           </div>
@@ -112,7 +127,7 @@ export function FullPlayerPage() {
   }
 
   return (
-    <div className="full-player">
+    <div className={`full-player${leaving ? ' leaving' : ''}`}>
       <div
         className="fp-bg"
         style={
@@ -125,7 +140,7 @@ export function FullPlayerPage() {
       <div className="fp-content">
         <div className="fp-topbar">
           <span className="fp-label">正在播放 · 来自 {current.albumTitle ?? '未知专辑'}</span>
-          <button className="icon-btn" onClick={() => navigate(-1)} aria-label="收起播放页" title="收起">
+          <button className="icon-btn" onClick={close} aria-label="收起播放页" title="收起">
             <ChevronDown size={22} />
           </button>
         </div>
